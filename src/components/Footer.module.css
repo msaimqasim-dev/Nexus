@@ -1,0 +1,330 @@
+/* --------------------------------------------------------------------------
+   Final CTA + footer.
+   Stationary-background composition: a full-viewport photograph is fixed to
+   the viewport and clipped to the footer box, so the previous section uncovers
+   it and every foreground element scrolls over it in normal document flow.
+   `position: fixed` inside a `clip-path` container is used instead of
+   `background-attachment: fixed`, which iOS Safari does not support.
+   Nothing here animates; the experience is driven purely by native scrolling.
+   -------------------------------------------------------------------------- */
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  padding: 0 48px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--ivory);
+  -webkit-clip-path: inset(0);
+  clip-path: inset(0);
+}
+
+/* Shared viewport-fixed layer geometry. `lvh` keeps the layer the same size
+   when mobile browser toolbars collapse, so the image never resizes or jumps. */
+.background,
+.panelGradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+/* Skip painting the fixed layers while the footer is far off-screen. */
+.footer[data-far="true"] .background,
+.footer[data-far="true"] .panelGradient {
+  visibility: hidden;
+}
+
+.background {
+  z-index: 0;
+  background: var(--ink);
+}
+
+.backgroundImage {
+  object-position: 50% 50%;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 16, 16, 0.7);
+}
+
+/* ---- CTA ------------------------------------------------------------- */
+.cta {
+  position: relative;
+  z-index: 1;
+  padding: 120px 0;
+}
+
+.ctaInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 940px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--gold-light);
+}
+
+.title {
+  max-width: 7em;
+  color: var(--ivory);
+  font-size: 5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* ---- Gradient panel -------------------------------------------------- */
+.panel {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  padding: 80px 64px 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ink);
+  -webkit-clip-path: inset(0 round 10px);
+  clip-path: inset(0 round 10px);
+}
+
+/* Champagne gold to bronze, fixed to the viewport like the panel's
+   reference gradient: the panel slides over a stationary gradient field. */
+.panelGradient {
+  z-index: 0;
+  background:
+    radial-gradient(55% 70% at 20% 28%, rgba(232, 196, 128, 0.2) 0%, rgba(232, 196, 128, 0) 70%),
+    linear-gradient(112deg, #a87d33 0%, #966c2a 28%, #78531e 55%, #553a14 78%, #38260d 100%);
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.about {
+  max-width: 400px;
+  margin-right: 80px;
+}
+
+.brandTitle {
+  margin: 0 0 16px;
+  color: var(--ivory);
+  font-size: 2.375rem;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.text {
+  max-width: 90%;
+  margin: 0 0 24px;
+  color: var(--ivory);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 7px 7px 7px 20px;
+  border-radius: 10px;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0.19), rgba(220, 195, 142, 0.1));
+  color: var(--ivory);
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.contact:hover,
+.contact:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(244, 240, 231, 0.4);
+}
+
+.contactIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--gold-light);
+}
+
+.contactIcon svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.contact:hover .contactIcon svg,
+.contact:focus-visible .contactIcon svg {
+  transform: translate(2px, -2px);
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: var(--ivory);
+  font-size: 0.9375rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.columnTitle {
+  margin: 0 0 20px;
+  color: var(--ivory);
+  font-family: var(--font-label), monospace;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ivory);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+a.link:hover,
+a.link:focus-visible {
+  opacity: 0.72;
+}
+
+.linkIcon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 80px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.bottom p {
+  margin: 0;
+  color: var(--ivory);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---- Brand marks ---------------------------------------------------- */
+.panelLogo {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 140px;
+  max-width: 100%;
+}
+
+.panelLogo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wordmark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 27vw;
+  margin: 0;
+  pointer-events: none;
+}
+
+.wordmark img {
+  display: block;
+  width: auto;
+  height: 24.3vw;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ---- Responsive (mirrors the reference breakpoints) ------------------ */
+@media (max-width: 991px) {
+  .footer { padding: 0 24px; }
+  .cta { padding: 96px 0; }
+  .title { font-size: 4.5rem; }
+  .panel { padding: 40px 24px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .about { max-width: 100%; margin-right: 0; }
+  .text { max-width: 100%; }
+  .bottom { justify-content: center; text-align: center; flex-wrap: wrap; }
+}
+
+@media (max-width: 767px) {
+  .cta { padding: 80px 0; }
+  .title { font-size: 3.875rem; }
+  .columnTitle { margin-bottom: 16px; }
+  .bottom { margin-top: 48px; padding: 20px 0; }
+  .panelWrap { padding-bottom: 10px; }
+  .panelLogo { width: 86px; }
+  .wordmark { margin-top: 10px; }
+}
+
+@media (max-width: 479px) {
+  .footer { padding: 0 16px; }
+  .title { font-size: 3.25rem; }
+  .buttons { flex-wrap: wrap; }
+  .panel { padding: 24px 16px 0; }
+  .brandTitle { margin-bottom: 12px; font-size: 2.25rem; }
+  .text { margin-bottom: 20px; font-size: 1rem; }
+  .columns { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .columnTitle { margin-bottom: 12px; }
+  .links { gap: 8px; }
+  .panelLogo { position: static; width: auto; align-self: center; contain: inline-size; }
+  .panelLogo img { max-width: 116px; }
+  .bottom { flex-direction: column; margin-top: 24px; gap: 4px; }
+}
