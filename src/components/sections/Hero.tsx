@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { hero, images } from "@/content/site";
 import { ArrowIcon, Button } from "@/components/ui/Button";
@@ -11,15 +11,26 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const [parallaxEnabled, setParallaxEnabled] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.09]);
   const titleY = useTransform(scrollYProgress, [0, 1], [0, 30]);
   const titleOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [1, 1, 0.78]);
 
+  useEffect(() => {
+    const touchLayout = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
+    const update = () => setParallaxEnabled(!touchLayout.matches);
+    update();
+    touchLayout.addEventListener("change", update);
+    return () => touchLayout.removeEventListener("change", update);
+  }, []);
+
+  const animateOnScroll = parallaxEnabled && !reduce;
+
   return (
     <section id="top" ref={ref} className="hero" aria-label="Nexus Real Estate Partner">
       <div className="hero-bg">
-        <motion.div className="hero-bg-image" style={reduce ? undefined : { scale: imageScale }}>
+        <motion.div className="hero-bg-image" style={animateOnScroll ? { scale: imageScale } : undefined}>
           <Picture image={images.hero} priority sizes="100vw" />
         </motion.div>
         <div className="hero-bg-shade" />
@@ -35,7 +46,7 @@ export function Hero() {
         >
           {hero.eyebrow}
         </motion.p>
-        <motion.div style={reduce ? undefined : { y: titleY, opacity: titleOpacity }} className="w-full">
+        <motion.div style={animateOnScroll ? { y: titleY, opacity: titleOpacity } : undefined} className="hero-title-motion w-full">
           <h1 className="heading is-home-hero hero-title">
             {hero.lines.map((line, i) => (
               <span key={line} className="hero-title-line">

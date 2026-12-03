@@ -6,7 +6,7 @@ import Lenis from "lenis";
 /** Desktop wheel smoothing only; touch devices keep their native momentum. */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const query = window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     if (!query.matches) return;
 
     const lenis = new Lenis({
