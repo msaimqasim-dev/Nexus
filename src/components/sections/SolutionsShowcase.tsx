@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { images, showcase } from "@/content/site";
 import { ArrowIcon } from "@/components/ui/Button";
@@ -51,7 +51,9 @@ export function SolutionsShowcase() {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -metrics.travel]);
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    if (!touchCarousel && !reduce) setActive(Math.min(showcase.length - 1, Math.floor(progress * showcase.length)));
+    if (metrics.travel > 0 && !touchCarousel && !reduce) {
+      setActive(Math.min(showcase.length - 1, Math.floor(progress * showcase.length)));
+    }
   });
   const onTrackScroll = () => {
     if (touchCarousel || !reduce || !trackRef.current) return;
@@ -62,14 +64,14 @@ export function SolutionsShowcase() {
   };
   const isStatic = touchCarousel || reduce;
 
-  function showPanel(track: HTMLDivElement, index: number) {
+  const showPanel = useCallback((track: HTMLDivElement, index: number) => {
     const panel = track.children.item(index);
     if (!(panel instanceof HTMLElement) || !stickyRef.current) return;
     const limit = Math.max(0, track.offsetWidth - stickyRef.current.clientWidth);
     const offset = panel.offsetLeft + (panel.offsetWidth - stickyRef.current.clientWidth) / 2;
     touchX.set(-Math.min(limit, Math.max(0, offset)));
     setActive(index);
-  }
+  }, [touchX]);
 
   useEffect(() => {
     if (!touchCarousel || !trackRef.current || !stickyRef.current) return;
@@ -78,10 +80,10 @@ export function SolutionsShowcase() {
     const observer = new ResizeObserver(() => showPanel(track, active));
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [touchCarousel, active]);
+  }, [touchCarousel, active, showPanel]);
 
   function startSwipe(event: PointerEvent<HTMLDivElement>) {
-    if (!touchCarousel || event.pointerType !== "touch" || !event.isPrimary) return;
+    if (!touchCarousel || event.button !== 0 || !event.isPrimary) return;
     swipeRef.current = {
       pointerId: event.pointerId,
       x: event.clientX,
@@ -115,6 +117,7 @@ export function SolutionsShowcase() {
   }
 
   function endSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (event.type === "lostpointercapture" && event.target !== event.currentTarget) return;
     const swipe = swipeRef.current;
     if (!swipe || swipe.pointerId !== event.pointerId) return;
     swipeRef.current = null;
@@ -157,7 +160,6 @@ export function SolutionsShowcase() {
           onPointerUp={endSwipe}
           onPointerCancel={endSwipe}
           onLostPointerCapture={endSwipe}
-          onDragStart={(event) => { if (isStatic) event.preventDefault(); }}
           style={touchCarousel ? { x: touchX } : reduce ? undefined : { x }}
         >
           {showcase.map((item, i) => (
@@ -165,14 +167,14 @@ export function SolutionsShowcase() {
               if (touchCarousel && trackRef.current && event.target.matches(":focus-visible")) showPanel(trackRef.current, i);
             }}>
               <div className="showcase-media img-hover-zoom">
-                <Picture image={images.showcase[i]} sizes="(min-width:768px) 52vw, 90vw" />
+                <Picture image={images.showcase[i]} sizes="(min-width:768px) 52vw, 90vw" draggable={false} />
                 <span className="showcase-photo-number label-text">0{i + 1}</span>
               </div>
               <div className="showcase-copy">
                 <p className="label-text eyebrow">PROPERTY / 0{i + 1}</p>
                 <h3 className="heading is-xlarge">{item.title}</h3>
                 <p className="paragraph">{item.text}</p>
-                <a href={item.href} className="text-link">
+                <a href={item.href} className="text-link" draggable={false}>
                   {item.cta} <ArrowIcon />
                 </a>
               </div>
