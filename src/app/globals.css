@@ -295,7 +295,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; min-height: 100svh; padding-top: var(--nav-size); overflow: clip; background: var(--ink); color: var(--ivory); }
 .hero-bg, .hero-bg-image { position: absolute; inset: 0; z-index: -2; }
 .hero-bg-image { inset: -5%; }
-.hero-bg-shade { position: absolute; z-index: 1; inset: 0; background: rgba(16,16,16,.5); }
+.hero-bg-shade { position: absolute; z-index: 1; inset: 0; background: rgba(16,16,16,.64); }
 .hero-bg-gradient { position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg, rgba(16,16,16,.69) 0%, rgba(16,16,16,.1) 24%, rgba(16,16,16,.12) 55%, rgba(16,16,16,.76) 100%); }
 .hero-center { position: relative; z-index: 3; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 1380px; margin: auto; padding: 44px var(--gutter) 24px; text-align: center; }
 .hero-eyebrow { color: var(--gold-light); margin-bottom: clamp(18px,2vw,32px); }

@@ -15,7 +15,7 @@
 }
 
 .hero :global(.hero-bg-shade) {
-  background: rgba(16, 16, 16, .55);
+  background: rgba(16, 16, 16, .67);
 }
 
 .hero :global(.hero-bg-gradient) {
