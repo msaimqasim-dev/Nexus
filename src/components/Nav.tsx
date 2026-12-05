@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Brand } from "@/components/Brand";
 import { Button } from "@/components/ui/Button";
@@ -15,18 +17,21 @@ function PlusIcon() {
   );
 }
 
-function NavLink({ href, label }: { href: string; label: string }) {
+const MobileLink = motion.create(Link);
+
+function NavLink({ href, label, active }: { href: string; label: string; active: boolean }) {
   return (
-    <a href={href} className="nav-link">
+    <Link href={href} className="nav-link" aria-current={active ? "page" : undefined}>
       <span className="nav-text" aria-hidden="true"><span>{label}</span><span>{label}</span></span>
       <span className="sr-only">{label}</span>
       <span className="nav-icon"><PlusIcon /></span>
       <span className="nav-bg" />
-    </a>
+    </Link>
   );
 }
 
 export function Nav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -36,7 +41,12 @@ export function Nav() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => setMounted(true), 0);
-    return () => window.clearTimeout(timer);
+    const closeOnHistory = () => setOpen(false);
+    window.addEventListener("popstate", closeOnHistory);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("popstate", closeOnHistory);
+    };
   }, []);
 
   useEffect(() => {
@@ -94,7 +104,7 @@ export function Nav() {
       <div className="nav-shell">
         <Brand />
         <nav className="nav-links" aria-label="Main navigation">
-          {site.nav.map((item) => <NavLink key={item.label} {...item} />)}
+          {site.nav.map((item) => <NavLink key={item.label} {...item} active={pathname === item.href} />)}
         </nav>
         <div className="nav-actions">
           <div className="nav-desktop-cta"><Button {...site.navCta} /></div>
@@ -135,9 +145,10 @@ export function Nav() {
                 <p className="label-text eyebrow is-inverse mb-5">{site.descriptor} / {site.location}</p>
                 <nav aria-label="Mobile navigation">
                   {[...site.nav, site.navCta].map((item, i) => (
-                    <motion.a
+                    <MobileLink
                       key={`${item.label}-${i}`}
                       href={item.href}
+                      aria-current={pathname === item.href ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className="mobile-menu-link"
                       initial={reduce ? false : { opacity: 0, y: 18 }}
@@ -146,7 +157,7 @@ export function Nav() {
                       transition={{ duration: reduce ? 0 : 0.45, ease: [0.22, 1, 0.36, 1], delay: reduce ? 0 : 0.05 + i * 0.055 }}
                     >
                       {item.label}
-                    </motion.a>
+                    </MobileLink>
                   ))}
                 </nav>
                 <p className="label-text eyebrow is-inverse mt-8">{site.slogan}</p>

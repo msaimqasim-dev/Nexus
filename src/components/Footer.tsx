@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { BrandLogo } from "@/components/Brand";
 import { ArrowIcon, Button } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
@@ -93,10 +94,10 @@ export function Footer() {
             <div className={styles.about}>
               <p className={`heading ${styles.brandTitle}`}>{site.slogan}</p>
               <p className={styles.text}>{footer.description}</p>
-              <a href={footer.contactCta.href} className={styles.contact}>
+              <Link href={footer.contactCta.href} className={styles.contact}>
                 <span>{footer.contactCta.label}</span>
                 <span className={styles.contactIcon} aria-hidden="true"><ArrowIcon /></span>
-              </a>
+              </Link>
               <p className={styles.note}>{footer.contactNote}</p>
             </div>
 
@@ -105,7 +106,7 @@ export function Footer() {
                 <p className={styles.columnTitle}>{footer.columns.explore}</p>
                 <ul className={styles.links}>
                   {site.nav.map((item) => (
-                    <li key={item.label}><a className={styles.link} href={item.href}>{item.label}</a></li>
+                    <li key={item.label}><Link className={styles.link} href={item.href}>{item.label}</Link></li>
                   ))}
                 </ul>
               </div>
@@ -113,7 +114,7 @@ export function Footer() {
                 <p className={styles.columnTitle}>{footer.columns.properties}</p>
                 <ul className={styles.links}>
                   {showcase.map((item) => (
-                    <li key={item.title}><a className={styles.link} href="#properties">{item.title}</a></li>
+                    <li key={item.title}><Link className={styles.link} href={item.href}>{item.title}</Link></li>
                   ))}
                 </ul>
               </div>
@@ -121,7 +122,7 @@ export function Footer() {
                 <p className={styles.columnTitle}>{footer.columns.connect}</p>
                 <ul className={styles.links}>
                   <li><span className={styles.link}><PinIcon /> {site.location}</span></li>
-                  <li><a className={styles.link} href={site.navCta.href}><CalendarIcon /> {footer.connectConsultation}</a></li>
+                  <li><Link className={styles.link} href={site.navCta.href}><CalendarIcon /> {footer.connectConsultation}</Link></li>
                   <li><a className={styles.link} href="#top"><UpIcon /> Back to Top</a></li>
                 </ul>
               </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/content/site";
 
 const horizontalLogos = {
@@ -24,8 +25,8 @@ export function BrandLogo({ background, sizes, decorative = false }: BrandLogoPr
 
 export function Brand() {
   return (
-    <a href="#top" className="brand-lockup" aria-label={`${site.name} — back to top`}>
+    <Link href="/#top" className="brand-lockup" aria-label={`${site.name} — home`}>
       <BrandLogo background="dark" sizes="(min-width: 1200px) 114px, 104px" decorative />
-    </a>
+    </Link>
   );
 }

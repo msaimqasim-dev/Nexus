@@ -276,6 +276,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav-link .nav-icon { position: relative; z-index: 2; display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: var(--radius); background: rgba(244, 240, 231, .12); }
 .nav-link .nav-icon svg { transition: transform .4s var(--ease-out); }
 .nav-link .nav-bg { position: absolute; z-index: 1; inset: 0; border-radius: var(--radius); background: linear-gradient(112deg, #453727, #292723); opacity: 0; transform: scale(.88); transition: transform .42s var(--ease-out), opacity .3s ease; }
+.nav-link[aria-current="page"] { border-color: rgba(197, 160, 89, .58); }
 @media (hover: hover) {
   .nav-link:hover { border-color: rgba(197, 160, 89, .8); }
   .nav-link:hover .nav-bg { opacity: 1; transform: scale(1); }
@@ -288,12 +289,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .mobile-menu-inner { width: 100%; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .mobile-menu-link { display: block; width: 100%; min-height: 58px; padding: 8px 0; border-bottom: 1px solid var(--border-dark); color: var(--ivory); font-family: var(--font-display), Georgia, serif; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.05; text-decoration: none; transition: color .2s ease; }
 .mobile-menu-link:hover, .mobile-menu-link:focus-visible { color: var(--gold-light); }
+.mobile-menu-link[aria-current="page"] { color: var(--gold-light); }
 
 /* Hero */
 .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; min-height: 100svh; padding-top: var(--nav-size); overflow: clip; background: var(--ink); color: var(--ivory); }
 .hero-bg, .hero-bg-image { position: absolute; inset: 0; z-index: -2; }
 .hero-bg-image { inset: -5%; }
-.hero-bg-shade { position: absolute; z-index: 1; inset: 0; background: rgba(16,16,16,.32); }
+.hero-bg-shade { position: absolute; z-index: 1; inset: 0; background: rgba(16,16,16,.5); }
 .hero-bg-gradient { position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg, rgba(16,16,16,.69) 0%, rgba(16,16,16,.1) 24%, rgba(16,16,16,.12) 55%, rgba(16,16,16,.76) 100%); }
 .hero-center { position: relative; z-index: 3; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 1380px; margin: auto; padding: 44px var(--gutter) 24px; text-align: center; }
 .hero-eyebrow { color: var(--gold-light); margin-bottom: clamp(18px,2vw,32px); }

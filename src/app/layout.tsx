@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Bricolage_Grotesque, Instrument_Serif, Sono } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { images, site } from "@/content/site";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const body = Bricolage_Grotesque({
@@ -19,12 +21,6 @@ export const metadata: Metadata = {
   title: `${site.name} | ${site.slogan}`,
   description: site.description,
   icons: { icon: { url: "/favicon.png", sizes: "64x64", type: "image/png" } },
-  openGraph: {
-    type: "website",
-    title: `${site.name} | ${site.slogan}`,
-    description: site.description,
-    images: [{ url: images.hero.src, width: 1200, height: 630, alt: images.hero.alt }],
-  },
 };
 
 export const viewport: Viewport = { themeColor: "#101010" };
@@ -32,7 +28,15 @@ export const viewport: Viewport = { themeColor: "#101010" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${body.variable} ${display.variable} ${label.variable}`}>
-      <body>{<SmoothScroll>{children}</SmoothScroll>}</body>
+      <body>
+        <SmoothScroll>
+          <main>
+            <Nav />
+            {children}
+            <Footer />
+          </main>
+        </SmoothScroll>
+      </body>
     </html>
   );
 }

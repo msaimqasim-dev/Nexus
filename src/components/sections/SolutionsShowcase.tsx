@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import Link from "next/link";
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { images, showcase } from "@/content/site";
 import { ArrowIcon } from "@/components/ui/Button";
@@ -174,9 +175,9 @@ export function SolutionsShowcase() {
                 <p className="label-text eyebrow">PROPERTY / 0{i + 1}</p>
                 <h3 className="heading is-xlarge">{item.title}</h3>
                 <p className="paragraph">{item.text}</p>
-                <a href={item.href} className="text-link" draggable={false}>
+                <Link href={item.href} className="text-link" draggable={false}>
                   {item.cta} <ArrowIcon />
-                </a>
+                </Link>
               </div>
             </article>
           ))}

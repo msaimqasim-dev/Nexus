@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { consultation } from "@/content/site";
 
 /**
- * Numbered FAQ accordion. Removed from the homepage; retained for a future
- * inner page. Content lives in `consultation.faqs`.
+ * Numbered FAQ accordion. Content lives in `consultation.faqs`.
  */
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
+  const id = useId();
   const reduce = useReducedMotion();
   return (
     <div className="faq-list">
@@ -21,7 +21,8 @@ export function Faq() {
               type="button"
               className="faq-question"
               aria-expanded={expanded}
-              aria-controls={`faq-answer-${i}`}
+              id={`${id}-question-${i}`}
+              aria-controls={`${id}-answer-${i}`}
               onClick={() => setOpen(expanded ? null : i)}
             >
               <span className="label-text">0{i + 1}</span>
@@ -30,12 +31,11 @@ export function Faq() {
                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1V9M1 5H9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg>
               </span>
             </button>
-            <AnimatePresence initial={false}>
+            <div id={`${id}-answer-${i}`} role="region" aria-labelledby={`${id}-question-${i}`} aria-hidden={!expanded}>
+              <AnimatePresence initial={false}>
               {expanded && (
                 <motion.div
-                  id={`faq-answer-${i}`}
                   key="answer"
-                  role="region"
                   initial={reduce ? false : { height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -45,7 +45,8 @@ export function Faq() {
                   <p className="faq-answer">{faq.answer}</p>
                 </motion.div>
               )}
-            </AnimatePresence>
+              </AnimatePresence>
+            </div>
           </div>
         );
       })}

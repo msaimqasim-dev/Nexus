@@ -1,0 +1,109 @@
+import Link from "next/link";
+import { ArrowIcon, Button } from "@/components/ui/Button";
+import { Picture } from "@/components/ui/Picture";
+import { ImageReveal, Reveal } from "@/components/ui/Reveal";
+import type { ImageAsset } from "@/content/site";
+import styles from "./InnerPages.module.css";
+
+type EditorialItem = {
+  id: string;
+  title: string;
+  description: string;
+  image: ImageAsset;
+  considerations: readonly string[];
+  button: { label: string; href: string };
+};
+
+type IndexItem = Pick<EditorialItem, "id" | "title">;
+
+function number(index: number) {
+  return String(index + 1).padStart(2, "0");
+}
+
+export function SectionIndex({ id, items, label }: { id: string; items: readonly IndexItem[]; label: string }) {
+  return (
+    <nav id={id} className={styles.index} aria-label={label}>
+      <ol className={`${styles.wrap} ${styles.indexList}`}>
+        {items.map((item, index) => (
+          <li key={item.id}>
+            <a href={`#${item.id}`}>
+              <span className="label-text" aria-hidden="true">{number(index)}</span>
+              {item.title}
+              <ArrowIcon />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export function EditorialDetails({ items, kind, label }: { items: readonly EditorialItem[]; kind: "Property" | "Service"; label: string }) {
+  return (
+    <section className={styles.details} aria-label={label}>
+      <div className={styles.wrap}>
+        {kind === "Property" && <p className={`label-text ${styles.disclosure}`}>Illustrative photography · Property categories are a guide to your enquiry.</p>}
+        {items.map((item, index) => (
+          <article key={item.id} id={item.id} className={styles.editorial} aria-labelledby={`${item.id}-title`}>
+            <ImageReveal className={`${styles.editorialImage} img-hover-zoom`}>
+              <Picture image={item.image} sizes="(min-width: 900px) 52vw, 100vw" />
+            </ImageReveal>
+            <Reveal className={styles.editorialCopy}>
+              <p className="label-text eyebrow">{kind} / {number(index)}</p>
+              <h2 className="heading" id={`${item.id}-title`}>{item.title}</h2>
+              <p>{item.description}</p>
+              <ul className={styles.considerations} aria-label={kind === "Property" ? "What to consider" : "Discussion areas"}>
+                {item.considerations.map((consideration) => <li key={consideration}>{consideration}</li>)}
+              </ul>
+              <Button {...item.button} variant="light" />
+            </Reveal>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+type Step = { title: string; text: string };
+
+export function Process({ eyebrow, title, steps }: { eyebrow: string; title: string; steps: readonly Step[] }) {
+  return (
+    <section className={styles.process} aria-labelledby="process-title">
+      <div className={styles.wrap}>
+        <Reveal className={styles.sectionIntro}>
+          <p className="label-text eyebrow is-inverse">{eyebrow}</p>
+          <h2 className="heading" id="process-title">{title}</h2>
+        </Reveal>
+        <ol className={styles.steps}>
+          {steps.map((step, index) => (
+            <li key={step.title}>
+              <Reveal delay={index * 0.06}>
+                <p className="label-text eyebrow is-inverse" aria-hidden="true">{number(index)}</p>
+                <h3 className="heading">{step.title}</h3>
+                <p>{step.text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function ClosingCta({ title, primary, secondary }: {
+  title: string;
+  primary: { href: string; label: string };
+  secondary: { href: string; label: string };
+}) {
+  return (
+    <section className={styles.closing} aria-labelledby="closing-title">
+      <Reveal className={`${styles.wrap} ${styles.closingLayout}`}>
+        <h2 className="heading" id="closing-title">{title}</h2>
+        <div className={styles.actions}>
+          <Button {...primary} />
+          <Link href={secondary.href} className="text-link">{secondary.label}<ArrowIcon /></Link>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

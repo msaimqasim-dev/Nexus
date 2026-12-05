@@ -1,4 +1,4 @@
-import { Nav } from "@/components/Nav";
+import { pageMetadata } from "@/content/metadata";
 import { Hero } from "@/components/sections/Hero";
 import { AboutGrid } from "@/components/sections/AboutGrid";
 import { TypoTitles } from "@/components/sections/TypoTitles";
@@ -6,9 +6,11 @@ import { SolutionsShowcase } from "@/components/sections/SolutionsShowcase";
 import { ServicesListing } from "@/components/sections/ServicesListing";
 import { ImageSplit } from "@/components/sections/ImageSplit";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { LeadershipTeam } from "@/components/LeadershipTeam";
 import { Consultation } from "@/components/sections/Consultation";
-import { Footer } from "@/components/Footer";
 import { images, typoSolutions } from "@/content/site";
+
+export const metadata = pageMetadata("/", "Nexus Real Estate Partner | Property Services Across Pakistan");
 
 /**
  * Homepage. StatementReveal, the second TypoTitles instance, ProjectListing,
@@ -17,8 +19,7 @@ import { images, typoSolutions } from "@/content/site";
  */
 export default function HomePage() {
   return (
-    <main>
-      <Nav />
+    <>
       <Hero />
       <AboutGrid />
       <TypoTitles lines={typoSolutions.lines} image={images.typoSolutions} mobileText={typoSolutions.mobileText} />
@@ -26,8 +27,8 @@ export default function HomePage() {
       <ServicesListing />
       <ImageSplit />
       <WhyUs />
+      <LeadershipTeam />
       <Consultation />
-      <Footer />
-    </main>
+    </>
   );
 }

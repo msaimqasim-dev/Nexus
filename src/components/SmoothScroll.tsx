@@ -13,6 +13,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       lerp: 0.12,
       smoothWheel: true,
       anchors: { offset: 0 },
+      stopInertiaOnNavigate: true,
     });
 
     let frame = 0;

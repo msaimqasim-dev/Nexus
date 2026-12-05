@@ -1,41 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { motion } from "motion/react";
 import { hero, images } from "@/content/site";
 import { ArrowIcon, Button } from "@/components/ui/Button";
-import { Picture } from "@/components/ui/Picture";
+import { HeroBackdrop, useHeroScroll } from "./HeroBackdrop";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const [parallaxEnabled, setParallaxEnabled] = useState(false);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.09]);
-  const titleY = useTransform(scrollYProgress, [0, 1], [0, 30]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [1, 1, 0.78]);
-
-  useEffect(() => {
-    const touchLayout = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)");
-    const update = () => setParallaxEnabled(!touchLayout.matches);
-    update();
-    touchLayout.addEventListener("change", update);
-    return () => touchLayout.removeEventListener("change", update);
-  }, []);
-
-  const animateOnScroll = parallaxEnabled && !reduce;
+  const { reduce, animateOnScroll, imageScale, titleY, titleOpacity } = useHeroScroll(ref);
 
   return (
     <section id="top" ref={ref} className="hero" aria-label="Nexus Real Estate Partner">
-      <div className="hero-bg">
-        <motion.div className="hero-bg-image" style={animateOnScroll ? { scale: imageScale } : undefined}>
-          <Picture image={images.hero} priority sizes="100vw" />
-        </motion.div>
-        <div className="hero-bg-shade" />
-        <div className="hero-bg-gradient" />
-      </div>
+      <HeroBackdrop image={images.hero} scale={animateOnScroll ? imageScale : undefined} />
 
       <div className="hero-center">
         <motion.p
