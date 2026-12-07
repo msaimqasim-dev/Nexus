@@ -173,7 +173,7 @@ export function SolutionsShowcase() {
               </div>
               <div className="showcase-copy">
                 <p className="label-text eyebrow">MARKET SEGMENT / 0{i + 1}</p>
-                <h3 className="heading is-xlarge">{item.title}</h3>
+                <h3 className="heading is-subsection">{item.title}</h3>
                 <p className="paragraph">{item.text}</p>
                 <Link href={item.href} className="text-link" draggable={false}>
                   {item.cta} <ArrowIcon />

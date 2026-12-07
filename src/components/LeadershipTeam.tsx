@@ -11,7 +11,7 @@ type TeamMember = (typeof leadershipTeam)[number];
 
 function Portrait({ member, featured = false }: { member: TeamMember; featured?: boolean }) {
   return (
-    <ImageReveal className={`${styles.portrait} ${featured ? styles.featuredPortrait : ""} img-hover-zoom`}>
+    <ImageReveal className={`${styles.portrait} ${featured ? styles.featuredPortrait : ""}`}>
       <Image
         src={member.image}
         alt={member.name}
@@ -23,10 +23,10 @@ function Portrait({ member, featured = false }: { member: TeamMember; featured?:
   );
 }
 
-function MemberDetails({ member }: { member: TeamMember }) {
+function MemberDetails({ member, featured = false }: { member: TeamMember; featured?: boolean }) {
   return (
     <>
-      <h3 className="heading">{member.name}</h3>
+      <h3 className={`heading ${featured ? "is-subsection" : "is-medium"}`}>{member.name}</h3>
       <p className={`label-text ${styles.designation}`}>{member.designation}</p>
       <p className={styles.description}>{member.description}</p>
     </>
@@ -38,7 +38,7 @@ export function LeadershipTeam({ showCeoMessage = false }: { showCeoMessage?: bo
 
   return (
     <section id="leadership" className={styles.section} aria-labelledby="leadership-title">
-      <div className={styles.wrap}>
+      <div className="container">
         <Reveal className={styles.intro}>
           <div>
             <p className="label-text eyebrow">OUR LEADERSHIP</p>
@@ -57,14 +57,14 @@ export function LeadershipTeam({ showCeoMessage = false }: { showCeoMessage?: bo
             whileInView={{ x: 0, opacity: 1 }}
             delay={0.08}
           >
-            <MemberDetails member={ceo} />
+            <MemberDetails member={ceo} featured />
           </Reveal>
         </article>
 
         {showCeoMessage && (
           <Reveal className={styles.message}>
             <p className="label-text eyebrow">CEO’S MESSAGE</p>
-            <h3 className="heading">{ceoMessage.title}</h3>
+            <h3 className="heading is-subsection">{ceoMessage.title}</h3>
             <blockquote>
               {ceoMessage.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </blockquote>

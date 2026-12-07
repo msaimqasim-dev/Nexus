@@ -12,7 +12,7 @@ export function ServicesListing() {
           <div className="services-sidebar-inner">
             <div>
               <Reveal><p className="label-text eyebrow is-inverse">{services.eyebrow}</p></Reveal>
-              <Reveal delay={0.06}><h2 id="services-title" className="heading is-xlarge">{services.title}</h2></Reveal>
+              <Reveal delay={0.06}><h2 id="services-title" className="heading">{services.title}</h2></Reveal>
             </div>
             <Link href={services.link.href} className="services-sidebar-link">
               <span className="label-text">{services.link.label}</span>

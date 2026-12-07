@@ -26,7 +26,7 @@ export function SectionIndex({ id, items, label, legacyId }: { id: string; items
   return (
     <nav id={id} className={styles.index} aria-label={label}>
       {legacyId && <span id={legacyId} className={styles.anchor} aria-hidden="true" />}
-      <ol className={`${styles.wrap} ${styles.indexList}`}>
+      <ol className={`container ${styles.indexList}`}>
         {items.map((item, index) => (
           <li key={item.id}>
             <a href={`#${item.id}`}>
@@ -44,7 +44,7 @@ export function SectionIndex({ id, items, label, legacyId }: { id: string; items
 export function EditorialDetails({ items, kind, label }: { items: readonly EditorialItem[]; kind: "Market Segment" | "Service"; label: string }) {
   return (
     <section className={styles.details} aria-label={label}>
-      <div className={styles.wrap}>
+      <div className="container">
         {kind === "Market Segment" && <p className={`label-text ${styles.disclosure}`}>Illustrative stock photography for general market segments.</p>}
         {items.map((item, index) => (
           <article key={item.id} id={item.id} className={styles.editorial} aria-labelledby={`${item.id}-title`}>
@@ -66,15 +66,18 @@ export function EditorialDetails({ items, kind, label }: { items: readonly Edito
             {item.expansion && (
               <details className={styles.expansion}>
                 <summary>
-                  <span className="label-text eyebrow">{item.expansion.eyebrow}</span>
-                  <span className="heading">{item.expansion.title}</span>
+                  <span>
+                    <span className={`label-text eyebrow ${styles.expansionLabel}`}>{item.expansion.eyebrow}</span>
+                    <span className="heading is-subsection">{item.expansion.title}</span>
+                  </span>
+                  <span className={styles.expansionIcon} aria-hidden="true" />
                 </summary>
                 <p>{item.expansion.description}</p>
                 <ol className={styles.compactList}>
                   {item.expansion.items.map((entry, index) => (
                     <li key={entry.title}>
                       <span className="label-text eyebrow" aria-hidden="true">{number(index)}</span>
-                      <div><h3>{entry.title}</h3><p>{entry.text}</p></div>
+                      <div><h3 className="heading is-medium">{entry.title}</h3><p>{entry.text}</p></div>
                     </li>
                   ))}
                 </ol>
@@ -99,7 +102,7 @@ export function EditorialList({ id, eyebrow, title, description, items, actions 
 }) {
   return (
     <section id={id} className={styles.values} aria-labelledby={`${id}-title`}>
-      <div className={styles.wrap}>
+      <div className="container">
         <Reveal className={styles.sectionIntro}>
           {eyebrow && <p className="label-text eyebrow">{eyebrow}</p>}
           <h2 className="heading" id={`${id}-title`}>{title}</h2>
@@ -110,7 +113,7 @@ export function EditorialList({ id, eyebrow, title, description, items, actions 
             <li key={item.title}>
               <span className="label-text eyebrow" aria-hidden="true">{number(index)}</span>
               <div>
-                <h3 className="heading">{item.title}</h3>
+                <h3 className="heading is-medium">{item.title}</h3>
                 <p>{item.text}</p>
                 {item.href && <Link className="text-link" href={item.href} aria-label={`Inquire about ${item.title}`}>Inquire <ArrowIcon /></Link>}
               </div>
@@ -126,7 +129,7 @@ export function EditorialList({ id, eyebrow, title, description, items, actions 
 export function Process({ eyebrow, title, steps }: { eyebrow: string; title: string; steps: readonly Step[] }) {
   return (
     <section className={styles.process} aria-labelledby="process-title">
-      <div className={styles.wrap}>
+      <div className="container">
         <Reveal className={styles.sectionIntro}>
           <p className="label-text eyebrow is-inverse">{eyebrow}</p>
           <h2 className="heading" id="process-title">{title}</h2>
@@ -136,7 +139,7 @@ export function Process({ eyebrow, title, steps }: { eyebrow: string; title: str
             <li key={step.title}>
               <Reveal delay={index * 0.06}>
                 <p className="label-text eyebrow is-inverse" aria-hidden="true">{number(index)}</p>
-                <h3 className="heading">{step.title}</h3>
+                <h3 className="heading is-medium">{step.title}</h3>
                 <p>{step.text}</p>
               </Reveal>
             </li>
@@ -155,9 +158,9 @@ export function ClosingCta({ title, description, primary, secondary }: {
 }) {
   return (
     <section className={styles.closing} aria-labelledby="closing-title">
-      <Reveal className={`${styles.wrap} ${styles.closingLayout}`}>
+      <Reveal className={`container ${styles.closingLayout}`}>
         <div>
-          <h2 className="heading" id="closing-title">{title}</h2>
+          <h2 className="heading is-subsection" id="closing-title">{title}</h2>
           {description && <p className={styles.closingDescription}>{description}</p>}
         </div>
         <div className={styles.actions}>

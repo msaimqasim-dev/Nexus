@@ -7,7 +7,7 @@ import { innerHeroes } from "@/content/inner-pages";
 import { parseInterest, parseProject } from "@/content/inquiries";
 import { contact } from "@/content/contact";
 import { pageMetadata } from "@/content/metadata";
-import { site } from "@/content/site";
+import { consultation, site } from "@/content/site";
 import styles from "@/components/InnerPages.module.css";
 
 export const metadata = pageMetadata("/contact", "Contact Nexus | Real Estate Marketing Partnerships",
@@ -24,10 +24,11 @@ export default async function ContactPage({ searchParams }: {
     <>
       <InnerHero {...innerHeroes.contact} />
       <section id="consultation" className={styles.contactSection} aria-labelledby="contact-info-title">
-        <div className={`${styles.wrap} ${styles.contactLayout}`}>
+        <div className={`container ${styles.contactLayout}`}>
           <Reveal className={styles.contactInfo}>
             <p className="label-text eyebrow">CONTACT INFORMATION</p>
-            <h2 className="heading" id="contact-info-title">{site.name}</h2>
+            <h2 className="heading" id="contact-info-title">{consultation.title}</h2>
+            <p className={styles.contactName}>{site.name}</p>
             <p className={styles.coverage}>{contact.coverage}</p>
             <address className={styles.contactAddress}>{contact.address}</address>
             <div className={styles.contactMethods}>
@@ -35,7 +36,6 @@ export default async function ContactPage({ searchParams }: {
               <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsapp.label}</a>
               <a href={contact.email.href}>Email {contact.email.label}</a>
             </div>
-            <p>Website listed in the company profile: {contact.website}</p>
             <SocialLinks className={styles.socialLinks} />
           </Reveal>
           <Reveal className={`form-panel ${styles.contactPanel}`}>
@@ -44,7 +44,7 @@ export default async function ContactPage({ searchParams }: {
         </div>
       </section>
       <section className={styles.faq} aria-labelledby="contact-faq-title">
-        <div className={`${styles.wrap} ${styles.faqLayout}`}>
+        <div className={`container ${styles.faqLayout}`}>
           <Reveal className={styles.sectionIntro}>
             <p className="label-text eyebrow">BEFORE YOU ENQUIRE</p>
             <h2 className="heading" id="contact-faq-title">Frequently Asked Questions.</h2>

@@ -69,7 +69,7 @@ export function Footer() {
         <div className={styles.backgroundOverlay} />
       </div>
 
-      <div className={styles.cta}>
+      <div className={`container ${styles.cta}`}>
         <div className={styles.ctaInner}>
           <p className={`label-text ${styles.eyebrow}`}>{footer.ctaEyebrow}</p>
           <h2 id="footer-cta-title" className={`heading ${styles.title}`}>{footer.ctaTitle}</h2>
@@ -80,11 +80,11 @@ export function Footer() {
         </div>
       </div>
 
-      <div className={styles.panelWrap}>
+      <div className="container">
         <div className={styles.panel}>
           <div className={styles.panelGradient} aria-hidden="true" />
           <div className={styles.grid}>
-            <div className={styles.about}>
+            <div>
               <p className={`heading ${styles.brandTitle}`}>{site.slogan}</p>
               <p className={styles.text}>{footer.description}</p>
               <Link href={footer.contactCta.href} className={styles.contact}>
@@ -123,7 +123,7 @@ export function Footer() {
                 </ul>
               </div>
               <div className={styles.panelLogo}>
-                <BrandLogo background="light" sizes="(max-width: 479px) 116px, (max-width: 767px) 86px, 140px" />
+                <BrandLogo background="light" sizes="(max-width: 767px) 116px, 140px" />
               </div>
             </nav>
           </div>

@@ -18,7 +18,7 @@ export function ProjectPortfolio({ featured = false }: { featured?: boolean }) {
 
   return (
     <section className={styles.portfolio} id={featured ? "featured-projects" : "portfolio"} aria-labelledby="portfolio-title">
-      <div className={styles.inner}>
+      <div className="container">
         <Reveal className={styles.intro}>
           <p className="label-text eyebrow">OUR PROJECTS</p>
           <h2 className="heading" id="portfolio-title">{featured ? "Building Partnerships. Delivering Growth." : "Project Portfolio"}</h2>
@@ -40,7 +40,7 @@ export function ProjectPortfolio({ featured = false }: { featured?: boolean }) {
           {visible.map((project) => (
             <Reveal as="li" key={project.id} className={styles.card}>
               <div className={styles.meta}><span className="label-text">{project.location}</span><span className="label-text">{project.status}</span></div>
-              <h3 className="heading">{project.name}</h3>
+              <h3 className="heading is-medium">{project.name}</h3>
               <p>{project.type}</p>
               {!featured && <Button label="Inquire" aria-label={`Inquire about ${project.name}`} href={inquiryHref("property-investment", project.id)} variant="light" />}
             </Reveal>

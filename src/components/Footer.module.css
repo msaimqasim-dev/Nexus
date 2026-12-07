@@ -11,7 +11,6 @@
 .footer {
   position: relative;
   isolation: isolate;
-  padding-inline: var(--gutter);
   overflow: hidden;
   background: var(--ink);
   color: var(--ivory);
@@ -64,22 +63,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 68rem;
+  max-width: 60rem;
   margin: 0 auto;
   text-align: center;
 }
 
 .eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 var(--eyebrow-gap);
   color: var(--gold-light);
 }
 
 .title {
   max-width: 12em;
   color: var(--ivory);
-  font-size: clamp(2.75rem, 5.2vw, 5rem);
-  line-height: var(--heading-leading);
-  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -88,8 +84,8 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 16px;
-  margin-top: 32px;
+  gap: var(--grid-gap);
+  margin-top: var(--cta-gap);
 }
 
 /* ---- Gradient panel -------------------------------------------------- */
@@ -97,7 +93,7 @@
   position: relative;
   z-index: 1;
   isolation: isolate;
-  padding: 80px 64px 0;
+  padding: var(--intro-gap) var(--grid-gap) 0;
   overflow: hidden;
   border-radius: 10px;
   background: var(--ink);
@@ -118,29 +114,20 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-}
-
-.about {
-  max-width: 400px;
-  margin-right: 80px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr);
+  gap: var(--intro-gap);
 }
 
 .brandTitle {
-  margin: 0 0 16px;
+  margin: 0 0 var(--copy-gap);
   color: var(--ivory);
-  font-size: 2.375rem;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-size: var(--h-subsection);
 }
 
 .text {
-  max-width: 90%;
-  margin: 0 0 24px;
+  max-width: 60ch;
+  margin: 0 0 var(--cta-gap);
   color: var(--ivory);
-  font-size: 1.125rem;
-  line-height: 1.6;
 }
 
 .contact {
@@ -194,15 +181,15 @@
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: var(--grid-gap);
 }
 
 .columnTitle {
-  margin: 0 0 20px;
+  margin: 0 0 var(--copy-gap);
   color: var(--ivory);
   font-family: var(--font-label), monospace;
-  font-size: 1rem;
+  font-size: var(--label-size);
   font-weight: 400;
   letter-spacing: 0.06em;
   line-height: 1.4;
@@ -213,7 +200,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -224,7 +211,7 @@
   align-items: center;
   gap: 8px;
   color: var(--ivory);
-  font-size: 1.125rem;
+  font-size: var(--small-size);
   line-height: 1.6;
   text-decoration: none;
   transition: opacity 0.2s ease;
@@ -248,8 +235,8 @@ a.link:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 80px;
-  padding: 24px 0;
+  margin-top: var(--intro-gap);
+  padding-block: var(--space-3);
   border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
@@ -263,14 +250,12 @@ a.link:focus-visible {
 /* ---- Brand marks ---------------------------------------------------- */
 .contactLinks li { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .contactLinks address { font-style: normal; align-items: flex-start; }
-.socialLinks { display: flex; gap: 6px; }
-.socialLinks a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ivory); border: 1px solid rgba(244, 240, 231, .45); }
+.socialLinks { display: flex; gap: var(--space-1); }
+.socialLinks a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ivory); border: 1px solid rgba(244, 240, 231, .45); }
 .socialLinks a:hover { color: var(--gold-light); border-color: var(--gold-light); }
 
 .panelLogo {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
+  grid-column: 1 / -1;
   width: 140px;
   max-width: 100%;
 }
@@ -286,7 +271,7 @@ a.link:focus-visible {
   z-index: 1;
   display: grid;
   place-items: center;
-  height: 27vw;
+  height: clamp(7rem, 27vw, 27rem);
   margin: 0;
   pointer-events: none;
 }
@@ -294,36 +279,24 @@ a.link:focus-visible {
 .wordmark img {
   display: block;
   width: auto;
-  height: 24.3vw;
+  height: clamp(6rem, 24.3vw, 24rem);
   max-width: 100%;
   object-fit: contain;
 }
 
-/* ---- Responsive (mirrors the reference breakpoints) ------------------ */
-@media (max-width: 991px) {
-  .panel { padding: 40px 24px 0; }
-  .grid { grid-template-columns: 1fr; }
-  .about { max-width: 100%; margin-right: 0; }
-  .text { max-width: 100%; }
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .contact { max-width: 24rem; }
   .bottom { justify-content: center; text-align: center; flex-wrap: wrap; }
 }
 
 @media (max-width: 767px) {
-  .columnTitle { margin-bottom: 16px; }
-  .bottom { margin-top: 48px; padding: 20px 0; }
-  .panelWrap { padding-bottom: 10px; }
-  .panelLogo { width: 86px; }
-  .wordmark { margin-top: 10px; }
+  .bottom { padding-block: var(--space-2); }
+  .panelLogo { width: 116px; }
 }
 
-@media (max-width: 479px) {
-  .panel { padding: 24px 16px 0; }
-  .brandTitle { margin-bottom: 12px; font-size: 2.25rem; }
-  .text { margin-bottom: 20px; font-size: 1rem; }
-  .columns { grid-template-columns: 1fr 1fr; row-gap: 32px; }
-  .columnTitle { margin-bottom: 12px; }
-  .links { gap: 8px; }
-  .panelLogo { position: static; width: auto; align-self: center; contain: inline-size; }
-  .panelLogo img { max-width: 116px; }
-  .bottom { flex-direction: column; margin-top: 24px; gap: 4px; }
+@media (max-width: 639px) {
+  .columns { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); row-gap: var(--space-4); }
+  .columns > :nth-child(3) { grid-column: 1 / -1; }
+  .bottom { flex-direction: column; gap: var(--space-1); }
 }

@@ -48,7 +48,7 @@ export const innerHeroes = {
   },
   contact: {
     eyebrow: consultation.eyebrow,
-    title: consultation.title,
+    title: "Let's Build a Successful Partnership.",
     description: "Have a real estate project to promote? Looking for a professional marketing and sales partner? Let's connect, discuss your project and explore how we can grow together.",
     image: images.split[1],
     primary: { label: "Let's Talk", href: "#consultation" },

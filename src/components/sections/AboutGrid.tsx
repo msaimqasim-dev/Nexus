@@ -8,7 +8,7 @@ export function AboutGrid() {
     <section id="about" className="section about-grid" aria-labelledby="about-title">
       <div className="about-col">
         <Reveal><p className="label-text eyebrow">{about.eyebrow}</p></Reveal>
-        <Reveal delay={0.06}><h2 id="about-title" className="heading is-large">{about.title}</h2></Reveal>
+        <Reveal delay={0.06}><h2 id="about-title" className="heading">{about.title}</h2></Reveal>
         <Reveal delay={0.12} className="about-desktop-cta"><Button {...about.button} /></Reveal>
       </div>
       <div className="about-photo">

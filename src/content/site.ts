@@ -86,7 +86,7 @@ export const site = {
 
 export const hero = {
   eyebrow: "YOUR REAL ESTATE MARKETING & SALES PARTNER",
-  lines: ["Building Partnerships.", "Creating Opportunities."],
+  lines: ["Building Futures,", "Securing Legacies."],
   description: "Nexus helps residential and commercial real estate developers reach the right audiences through strategic marketing, professional sales management and targeted digital campaigns across Pakistan.",
   primaryCta: { label: "View Projects", href: "/projects" },
   secondaryCta: site.navCta,

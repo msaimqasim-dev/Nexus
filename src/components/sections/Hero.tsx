@@ -16,7 +16,7 @@ export function Hero() {
     <section id="top" ref={ref} className="hero" aria-label="Nexus Real Estate Partner">
       <HeroBackdrop image={images.hero} scale={animateOnScroll ? imageScale : undefined} />
 
-      <div className="hero-center">
+      <div className="container hero-center">
         <motion.p
           className="label-text hero-eyebrow"
           initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -61,7 +61,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <div className="hero-bottom">
+      <div className="container hero-bottom">
         <div className="hero-categories">
           {hero.categories.map((category, i) => (
             <motion.a

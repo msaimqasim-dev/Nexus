@@ -78,7 +78,7 @@ export function Consultation() {
       <div className="container">
         <Reveal className="consultation-heading">
           <p className="label-text eyebrow is-inverse">{consultation.eyebrow}</p>
-          <h2 id="consultation-title" className="heading is-xlarge">{consultation.title}</h2>
+          <h2 id="consultation-title" className="heading">{consultation.title}</h2>
           <p className="paragraph">{consultation.description}</p>
         </Reveal>
         <Reveal className="form-panel consultation-single"><InquiryForm /></Reveal>

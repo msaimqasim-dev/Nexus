@@ -22,7 +22,7 @@ export function WhyUs() {
       <div className="values-intro">
         <div className="values-intro-inner">
           <Reveal><p className="label-text eyebrow is-inverse">{whyUs.eyebrow}</p></Reveal>
-          <Reveal delay={0.05}><h2 id="values-title" className="heading is-xlarge">{whyUs.title}</h2></Reveal>
+          <Reveal delay={0.05}><h2 id="values-title" className="heading">{whyUs.title}</h2></Reveal>
           <Reveal delay={0.1}><Button {...whyUs.button} /></Reveal>
         </div>
       </div>

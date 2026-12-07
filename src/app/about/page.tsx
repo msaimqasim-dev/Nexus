@@ -18,7 +18,7 @@ export default function AboutPage() {
     <>
       <InnerHero {...innerHeroes.about} />
       <section className={styles.story} aria-labelledby="story-title">
-        <div className={`${styles.wrap} ${styles.storyLayout}`}>
+        <div className={`container ${styles.storyLayout}`}>
           <ImageReveal className={`${styles.storyImage} img-hover-zoom`}>
             <Picture image={images.about} sizes="(min-width: 768px) 45vw, 100vw" />
           </ImageReveal>
@@ -31,7 +31,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className={styles.purpose} aria-label="Vision and mission">
-        <div className={`${styles.wrap} ${styles.purposeGrid}`}>
+        <div className={`container ${styles.purposeGrid}`}>
           {company.purpose.map((item, index) => (
             <Reveal key={item.title} className={styles.purposeItem} delay={index * 0.08}>
               <h2 className="heading">{item.title}</h2>
