@@ -26,7 +26,7 @@ export function Hero() {
           {hero.eyebrow}
         </motion.p>
         <motion.div style={animateOnScroll ? { y: titleY, opacity: titleOpacity } : undefined} className="hero-title-motion w-full">
-          <h1 className="heading is-home-hero hero-title">
+          <h1 className="heading is-home-hero hero-title grid">
             {hero.lines.map((line, i) => (
               <span key={line} className="hero-title-line">
                 <motion.span

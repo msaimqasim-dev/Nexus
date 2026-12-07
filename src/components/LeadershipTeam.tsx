@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import { ImageReveal, Reveal } from "@/components/ui/Reveal";
-import { leadershipTeam } from "@/content/leadership";
+import { ceoMessage, leadershipTeam } from "@/content/leadership";
 import styles from "./LeadershipTeam.module.css";
 
 const [ceo, ...managers] = leadershipTeam;
@@ -33,7 +33,7 @@ function MemberDetails({ member }: { member: TeamMember }) {
   );
 }
 
-export function LeadershipTeam() {
+export function LeadershipTeam({ showCeoMessage = false }: { showCeoMessage?: boolean }) {
   const reduce = useReducedMotion();
 
   return (
@@ -60,6 +60,17 @@ export function LeadershipTeam() {
             <MemberDetails member={ceo} />
           </Reveal>
         </article>
+
+        {showCeoMessage && (
+          <Reveal className={styles.message}>
+            <p className="label-text eyebrow">CEO’S MESSAGE</p>
+            <h3 className="heading">{ceoMessage.title}</h3>
+            <blockquote>
+              {ceoMessage.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </blockquote>
+            <p className={`label-text ${styles.designation}`}>{ceo.name} · {ceo.designation}</p>
+          </Reveal>
+        )}
 
         <ul className={styles.managers}>
           {managers.map((member, index) => (

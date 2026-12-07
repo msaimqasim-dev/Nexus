@@ -11,7 +11,7 @@
 .footer {
   position: relative;
   isolation: isolate;
-  padding: 0 48px;
+  padding-inline: var(--gutter);
   overflow: hidden;
   background: var(--ink);
   color: var(--ivory);
@@ -57,14 +57,14 @@
 .cta {
   position: relative;
   z-index: 1;
-  padding: 120px 0;
+  padding-block: var(--section-pad);
 }
 
 .ctaInner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 940px;
+  max-width: 68rem;
   margin: 0 auto;
   text-align: center;
 }
@@ -75,16 +75,17 @@
 }
 
 .title {
-  max-width: 7em;
+  max-width: 12em;
   color: var(--ivory);
-  font-size: 5rem;
-  line-height: 1;
+  font-size: clamp(2.75rem, 5.2vw, 5rem);
+  line-height: var(--heading-leading);
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .buttons {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 16px;
@@ -260,6 +261,12 @@ a.link:focus-visible {
 }
 
 /* ---- Brand marks ---------------------------------------------------- */
+.contactLinks li { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.contactLinks address { font-style: normal; align-items: flex-start; }
+.socialLinks { display: flex; gap: 6px; }
+.socialLinks a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ivory); border: 1px solid rgba(244, 240, 231, .45); }
+.socialLinks a:hover { color: var(--gold-light); border-color: var(--gold-light); }
+
 .panelLogo {
   position: absolute;
   top: calc(100% + 6px);
@@ -294,9 +301,6 @@ a.link:focus-visible {
 
 /* ---- Responsive (mirrors the reference breakpoints) ------------------ */
 @media (max-width: 991px) {
-  .footer { padding: 0 24px; }
-  .cta { padding: 96px 0; }
-  .title { font-size: 4.5rem; }
   .panel { padding: 40px 24px 0; }
   .grid { grid-template-columns: 1fr; }
   .about { max-width: 100%; margin-right: 0; }
@@ -305,8 +309,6 @@ a.link:focus-visible {
 }
 
 @media (max-width: 767px) {
-  .cta { padding: 80px 0; }
-  .title { font-size: 3.875rem; }
   .columnTitle { margin-bottom: 16px; }
   .bottom { margin-top: 48px; padding: 20px 0; }
   .panelWrap { padding-bottom: 10px; }
@@ -315,9 +317,6 @@ a.link:focus-visible {
 }
 
 @media (max-width: 479px) {
-  .footer { padding: 0 16px; }
-  .title { font-size: 3.25rem; }
-  .buttons { flex-wrap: wrap; }
   .panel { padding: 24px 16px 0; }
   .brandTitle { margin-bottom: 12px; font-size: 2.25rem; }
   .text { margin-bottom: 20px; font-size: 1rem; }

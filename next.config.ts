@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/properties", destination: "/projects", permanent: true }];
+  },
+};
 
 export default nextConfig;

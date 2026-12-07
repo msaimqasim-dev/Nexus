@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/content/metadata";
+import { ProjectPortfolio } from "@/components/ProjectPortfolio";
 import { Hero } from "@/components/sections/Hero";
 import { AboutGrid } from "@/components/sections/AboutGrid";
 import { TypoTitles } from "@/components/sections/TypoTitles";
@@ -10,13 +11,7 @@ import { LeadershipTeam } from "@/components/LeadershipTeam";
 import { Consultation } from "@/components/sections/Consultation";
 import { images, typoSolutions } from "@/content/site";
 
-export const metadata = pageMetadata("/", "Nexus Real Estate Partner | Property Services Across Pakistan");
-
-/**
- * Homepage. StatementReveal, the second TypoTitles instance, ProjectListing,
- * the FAQ and Audience are intentionally not rendered; their files are kept
- * for future inner pages.
- */
+export const metadata = pageMetadata("/", "Nexus Real Estate Partner | Real Estate Marketing & Sales Pakistan");
 export default function HomePage() {
   return (
     <>
@@ -25,6 +20,7 @@ export default function HomePage() {
       <TypoTitles lines={typoSolutions.lines} image={images.typoSolutions} mobileText={typoSolutions.mobileText} />
       <SolutionsShowcase />
       <ServicesListing />
+      <ProjectPortfolio featured />
       <ImageSplit />
       <WhyUs />
       <LeadershipTeam />

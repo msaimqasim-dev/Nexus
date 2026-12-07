@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/Brand";
+import { SocialLinks } from "@/components/SocialLinks";
 import { ArrowIcon, Button } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
-import { footer, images, showcase, site } from "@/content/site";
+import { contact } from "@/content/contact";
+import { footer, images, services, site } from "@/content/site";
 import styles from "./Footer.module.css";
 
 function PinIcon() {
@@ -13,15 +15,6 @@ function PinIcon() {
     <svg className={styles.linkIcon} viewBox="0 0 20 20" fill="none" aria-hidden="true">
       <path d="M10 17.5s5.5-4.9 5.5-9.25a5.5 5.5 0 0 0-11 0C4.5 12.6 10 17.5 10 17.5Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
       <circle cx="10" cy="8.25" r="2" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
-}
-
-function CalendarIcon() {
-  return (
-    <svg className={styles.linkIcon} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="3" y="4.5" width="14" height="12" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -111,18 +104,21 @@ export function Footer() {
                 </ul>
               </div>
               <div>
-                <p className={styles.columnTitle}>{footer.columns.properties}</p>
+                <p className={styles.columnTitle}>{footer.columns.services}</p>
                 <ul className={styles.links}>
-                  {showcase.map((item) => (
-                    <li key={item.title}><Link className={styles.link} href={item.href}>{item.title}</Link></li>
+                  {services.items.map((item) => (
+                    <li key={item.id}><Link className={styles.link} href={`/services#${item.id}`}>{item.title}</Link></li>
                   ))}
                 </ul>
               </div>
               <div>
                 <p className={styles.columnTitle}>{footer.columns.connect}</p>
-                <ul className={styles.links}>
-                  <li><span className={styles.link}><PinIcon /> {site.location}</span></li>
-                  <li><Link className={styles.link} href={site.navCta.href}><CalendarIcon /> {footer.connectConsultation}</Link></li>
+                <ul className={`${styles.links} ${styles.contactLinks}`}>
+                  <li><a className={styles.link} href={contact.phone.href}>{contact.phone.label}</a></li>
+                  <li><a className={styles.link} href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsapp.label}</a></li>
+                  <li><a className={styles.link} href={contact.email.href}>{contact.email.label}</a></li>
+                  <li><address className={styles.link}><PinIcon /> {contact.address}</address></li>
+                  <li><SocialLinks className={styles.socialLinks} /></li>
                   <li><a className={styles.link} href="#top"><UpIcon /> Back to Top</a></li>
                 </ul>
               </div>

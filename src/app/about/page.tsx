@@ -1,15 +1,16 @@
-import { ClosingCta } from "@/components/InnerPages";
+import { ClosingCta, EditorialList } from "@/components/InnerPages";
 import { InnerHero } from "@/components/sections/InnerHero";
 import { LeadershipTeam } from "@/components/LeadershipTeam";
 import { Picture } from "@/components/ui/Picture";
 import { ImageReveal, Reveal } from "@/components/ui/Reveal";
-import { company, innerHeroes } from "@/content/inner-pages";
+import { innerHeroes } from "@/content/inner-pages";
+import { company, companyTitle, coreValues, differentiators } from "@/content/business";
 import { pageMetadata } from "@/content/metadata";
-import { images, site, whyUs } from "@/content/site";
+import { images, site } from "@/content/site";
 import styles from "@/components/InnerPages.module.css";
 
-export const metadata = pageMetadata("/about", "About Us | Nexus Real Estate Partner",
-  "Meet Nexus Real Estate Partner and learn how we approach property sales, marketing, consultancy and investment guidance across Pakistan.",
+export const metadata = pageMetadata("/about", "About Nexus | Real Estate Marketing & Sales Partner",
+  "Meet Nexus Real Estate Partner and learn how we support developers across Pakistan through project marketing and professional sales management.",
   innerHeroes.about.image);
 
 export default function AboutPage() {
@@ -23,8 +24,9 @@ export default function AboutPage() {
           </ImageReveal>
           <Reveal className={styles.storyCopy}>
             <p className="label-text eyebrow">OUR STORY</p>
-            <h2 id="story-title" className="heading">Your Real Estate Partner Across Pakistan.</h2>
+            <h2 id="story-title" className="heading">{companyTitle}</h2>
             {company.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p><strong>{company.statement}</strong></p>
           </Reveal>
         </div>
       </section>
@@ -38,24 +40,10 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <LeadershipTeam />
-      <section className={styles.values} aria-labelledby="about-values-title">
-        <div className={styles.wrap}>
-          <Reveal className={styles.sectionIntro}><h2 className="heading" id="about-values-title">Our Values.</h2></Reveal>
-          <ol className={styles.steps}>
-            {whyUs.values.map((value, index) => (
-              <li key={value.title}>
-                <Reveal delay={index * 0.07}>
-                  <p className="label-text eyebrow">{value.label}</p>
-                  <h3 className="heading">{value.title}</h3>
-                  <p>{value.text}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <ClosingCta title="What would you like to explore?" primary={site.navCta} secondary={{ href: "/services", label: "Explore our services" }} />
+      <LeadershipTeam showCeoMessage />
+      <EditorialList id="our-values" title="Our Values." items={coreValues} />
+      <EditorialList id="why-choose-nexus" title="Why Choose Nexus" items={differentiators} />
+      <ClosingCta title="Let's Build a Successful Partnership." primary={site.navCta} secondary={{ href: "/services", label: "View Services" }} />
     </>
   );
 }

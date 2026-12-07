@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { images, whyUs } from "@/content/site";
+import { whyUs } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 import { Reveal } from "@/components/ui/Reveal";
@@ -36,7 +36,7 @@ export function WhyUs() {
               exit={{ opacity: 0 }}
               transition={{ duration: reduce ? 0 : 0.52, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Picture image={images.values[active]} sizes="(min-width:1024px) 33vw, 45vw" />
+              <Picture image={whyUs.values[active].image} sizes="(min-width:1024px) 33vw, 45vw" />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -45,7 +45,7 @@ export function WhyUs() {
         {whyUs.values.map((value, i) => (
           <div key={value.title}>
             <div className="value-card-mobile-image">
-              <Picture image={images.values[i]} sizes="100vw" />
+              <Picture image={value.image} sizes="100vw" />
             </div>
             <Reveal className="value-card">
               <div className="value-card-top">

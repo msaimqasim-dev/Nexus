@@ -1,11 +1,14 @@
-import { ClosingCta, EditorialDetails, Process, SectionIndex } from "@/components/InnerPages";
+import { ClosingCta, EditorialDetails, EditorialList, Process, SectionIndex } from "@/components/InnerPages";
 import { InnerHero } from "@/components/sections/InnerHero";
-import { innerHeroes, serviceDetailsList, serviceProcess } from "@/content/inner-pages";
+import { Button } from "@/components/ui/Button";
+import { innerHeroes, serviceDetailsList } from "@/content/inner-pages";
+import { partnerships, serviceProcess } from "@/content/business";
+import { inquiryHref } from "@/content/inquiries";
 import { pageMetadata } from "@/content/metadata";
 import { site } from "@/content/site";
 
-export const metadata = pageMetadata("/services", "Real Estate Sales, Marketing & Consultancy | Nexus",
-  "Explore property sales and marketing, consultancy, investment guidance and project marketing from Nexus Real Estate Partner.",
+export const metadata = pageMetadata("/services", "Project Marketing & Sales Management | Nexus",
+  "Explore Nexus project marketing, sales management, digital marketing, branding and partnership opportunities for real estate developers across Pakistan.",
   innerHeroes.services.image);
 
 export default function ServicesPage() {
@@ -14,8 +17,13 @@ export default function ServicesPage() {
       <InnerHero {...innerHeroes.services} />
       <SectionIndex id="core-services" items={serviceDetailsList} label="Core services" />
       <EditorialDetails items={serviceDetailsList} kind="Service" label="Explore real estate services" />
-      <Process eyebrow="OUR APPROACH" title="How We Work Together." steps={serviceProcess} />
-      <ClosingCta title="Let’s talk about your property goals." primary={site.navCta} secondary={{ href: "/about#leadership", label: "Meet the Nexus team" }} />
+      <Process eyebrow="OUR WORKING PROCESS" title="A Structured Approach. A Clear Strategy. A Shared Vision for Success." steps={serviceProcess} />
+      <EditorialList id="partnerships" eyebrow="PARTNERSHIP OPPORTUNITIES" title="Let's Grow Together."
+        description="We are ready to explore new opportunities with real estate developers and project owners."
+        items={partnerships.map((item) => ({ ...item, href: inquiryHref(item.id) }))}
+        actions={<Button label="Let's Partner" href={site.navCta.href} />}
+      />
+      <ClosingCta title="Discuss Your Project with Nexus." primary={site.navCta} secondary={{ href: "/projects", label: "View Projects" }} />
     </>
   );
 }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { images, showcase } from "@/content/site";
+import { showcase } from "@/content/site";
 import { ArrowIcon } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 
@@ -147,7 +147,7 @@ export function SolutionsShowcase() {
       id="properties"
       ref={sectionRef}
       className="showcase-section"
-      aria-label="Explore property categories"
+      aria-label="Explore market segments"
       style={{ height: isStatic ? "auto" : metrics.travel ? `${metrics.travel + metrics.viewport}px` : "calc(100svh + 220vw)" }}
     >
       <div ref={stickyRef} className="showcase-sticky">
@@ -168,11 +168,11 @@ export function SolutionsShowcase() {
               if (touchCarousel && trackRef.current && event.target.matches(":focus-visible")) showPanel(trackRef.current, i);
             }}>
               <div className="showcase-media img-hover-zoom">
-                <Picture image={images.showcase[i]} sizes="(min-width:768px) 52vw, 90vw" draggable={false} />
+                <Picture image={item.image} sizes="(min-width:768px) 52vw, 90vw" draggable={false} />
                 <span className="showcase-photo-number label-text">0{i + 1}</span>
               </div>
               <div className="showcase-copy">
-                <p className="label-text eyebrow">PROPERTY / 0{i + 1}</p>
+                <p className="label-text eyebrow">MARKET SEGMENT / 0{i + 1}</p>
                 <h3 className="heading is-xlarge">{item.title}</h3>
                 <p className="paragraph">{item.text}</p>
                 <Link href={item.href} className="text-link" draggable={false}>

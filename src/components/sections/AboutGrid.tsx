@@ -18,7 +18,9 @@ export function AboutGrid() {
       </div>
       <div className="about-col">
         <Reveal delay={0.06}><span className="gold-rule mb-1 w-12" /></Reveal>
-        <Reveal delay={0.12}><p className="about-copy">{about.text}</p></Reveal>
+        <Reveal delay={0.12} className="grid gap-4">
+          {about.paragraphs.map((paragraph) => <p key={paragraph} className="about-copy">{paragraph}</p>)}
+        </Reveal>
         <Reveal delay={0.16} className="about-mobile-cta"><Button {...about.button} /></Reveal>
       </div>
     </section>
